@@ -77,7 +77,8 @@ def upsert_node(
             return node_id
     print(f"Creating {create_body['name']} provider node...")
     resp = req("POST", "/api/provider-nodes", create_body)
-    node_id = resp.get("node", {}).get("id", "")
+    # The API returns untyped JSON; the provider-nodes schema defines id as str.
+    node_id = cast(str, resp.get("node", {}).get("id", ""))
     print(f"  Created node: {node_id}")
     return node_id
 
